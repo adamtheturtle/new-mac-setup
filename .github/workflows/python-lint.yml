@@ -18,3 +18,5 @@ jobs:
       - uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa # v10.3.1
       - name: Check Python defaults
         run: uvx --python 3.14 no-defaults@2026.9.1 --private-only multi_repo.py
+      - name: Check explicit Python parameter kinds
+        run: uvx --python 3.14 strict-kwargs@2026.12.6 check --require-explicit-parameter-kinds multi_repo.py
