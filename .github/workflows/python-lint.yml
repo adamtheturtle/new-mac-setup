@@ -20,3 +20,5 @@ jobs:
         run: uvx --python 3.14 no-defaults@2026.9.1 --private-only multi_repo.py
       - name: Check Python tuple returns
         run: uvx --python 3.14 prek==0.5.12 run no-tuple-returns --all-files
+      - name: Check explicit Python parameter kinds
+        run: uvx --python 3.14 strict-kwargs@2026.12.7.post1 check --require-explicit-parameter-kinds multi_repo.py

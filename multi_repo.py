@@ -11,7 +11,7 @@ DEFAULT_BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def main():
-    base_dir = Path(os.environ.get("MULTI_REPO_BASE", DEFAULT_BASE_DIR))
+    base_dir = Path(os.environ.get(key="MULTI_REPO_BASE", default=DEFAULT_BASE_DIR))
     subdir_names = [
         "click-compose",
         "coderpad-api-mock",
@@ -96,10 +96,10 @@ def main():
                 print("Exception in", subdir)
 
 
-def _is_dirty(subdir: Path) -> bool:
+def _is_dirty(*, subdir: Path) -> bool:
     """Whether the checkout has uncommitted changes, staged or not."""
     result = subprocess.run(
-        ["git", "status", "--porcelain"],
+        args=["git", "status", "--porcelain"],
         capture_output=True,
         text=True,
         check=True,
@@ -108,9 +108,9 @@ def _is_dirty(subdir: Path) -> bool:
     return bool(result.stdout.strip())
 
 
-def _delete_merged_branches(subdir: Path) -> None:
+def _delete_merged_branches(*, subdir: Path) -> None:
     result = subprocess.run(
-        ["git", "branch", "--merged"],
+        args=["git", "branch", "--merged"],
         capture_output=True,
         text=True,
         check=True,
@@ -134,7 +134,7 @@ def _delete_merged_branches(subdir: Path) -> None:
         # individually and continue so later repos and git steps still run.
         for branch in filtered_branches:
             proc = subprocess.run(
-                ["git", "branch", "-d", branch],
+                args=["git", "branch", "-d", branch],
                 capture_output=True,
                 text=True,
                 cwd=subdir,
